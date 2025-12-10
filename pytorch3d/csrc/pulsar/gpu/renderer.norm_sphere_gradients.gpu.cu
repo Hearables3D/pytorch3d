@@ -6,4 +6,5 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+#include "./commands.h"
 #include "../include/renderer.norm_sphere_gradients.instantiate.h"
