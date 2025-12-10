@@ -53,8 +53,10 @@ def get_extensions():
     define_macros = []
     include_dirs = [extensions_dir]
 
-    force_cuda = os.getenv("FORCE_CUDA", "0") == "1"
-    force_no_cuda = os.getenv("PYTORCH3D_FORCE_NO_CUDA", "0") == "1"
+    # force_cuda = os.getenv("FORCE_CUDA", "0") == "1"
+    force_cuda = "1"
+    # force_no_cuda = os.getenv("PYTORCH3D_FORCE_NO_CUDA", "0") == "1"
+    force_no_cuda = "0"
     if (
         not force_no_cuda and torch.cuda.is_available() and CUDA_HOME is not None
     ) or force_cuda:
@@ -72,6 +74,7 @@ def get_extensions():
             "-D__CUDA_NO_HALF_OPERATORS__",
             "-D__CUDA_NO_HALF_CONVERSIONS__",
             "-D__CUDA_NO_HALF2_OPERATORS__",
+            "--verbose",
         ]
         if os.name != "nt":
             nvcc_args.append("-std=c++17")
@@ -93,6 +96,10 @@ def get_extensions():
         nvcc_flags_env = os.getenv("NVCC_FLAGS", "")
         if nvcc_flags_env != "":
             nvcc_args.extend(nvcc_flags_env.split(" "))
+
+        # CUDA 13.0+ compatibility: restore legacy template instantiation behavior
+        # See: https://developer.nvidia.com/blog/cuda-c-compiler-updates-impacting-elf-visibility-and-linkage/
+        nvcc_args.append("-static-global-template-stub=false")
 
         # This is needed for pytorch 1.6 and earlier. See e.g.
         # https://github.com/facebookresearch/pytorch3d/issues/436
