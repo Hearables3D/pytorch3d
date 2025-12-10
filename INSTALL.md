@@ -176,12 +176,8 @@ echo 'export PATH=/usr/local/cuda-13.1/bin:$PATH' >> ~/.bashrc
 echo 'export LD_LIBRARY_PATH=/usr/local/cuda-13.1/lib64:$LD_LIBRARY_PATH' >> ~/.bashrc
 source ~/.bashrc
 ```
-Don't use too many cores or it'll start trying to compile with swap memory 
-```
-MAX_JOBS=8 VERBOSE=1 IS_WHEEL=1 python setup.py bdist_wheel
-```
 
-install via pip
+Run the provided install script
 ```
-python -m pip install dist/pytorch3d-0.7.9-cp310-cp310-linux_x86_64.whl
+./clean_and_build.sh
 ```
