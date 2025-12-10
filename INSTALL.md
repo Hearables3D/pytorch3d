@@ -155,3 +155,33 @@ python3 -m unittest discover -v -s tests -t .
 ### Can I use Docker?
 
 We don't provide a docker file but see [#113](https://github.com/facebookresearch/pytorch3d/issues/113) for a docker file shared by a user (NOTE: this has not been tested by the PyTorch3D team).
+
+
+# Build from source with modern torch
+
+Install CUDA 13.1 on wsl2
+```
+wget https://developer.download.nvidia.com/compute/cuda/repos/wsl-ubuntu/x86_64/cuda-wsl-ubuntu.pin
+sudo mv cuda-wsl-ubuntu.pin /etc/apt/preferences.d/cuda-repository-pin-600
+wget https://developer.download.nvidia.com/compute/cuda/13.1.0/local_installers/cuda-repo-wsl-ubuntu-13-1-local_13.1.0-1_amd64.deb
+sudo dpkg -i cuda-repo-wsl-ubuntu-13-1-local_13.1.0-1_amd64.deb
+sudo cp /var/cuda-repo-wsl-ubuntu-13-1-local/cuda-*-keyring.gpg /usr/share/keyrings/
+sudo apt-get update
+sudo apt-get -y install cuda-toolkit-13-1
+```
+
+```
+
+echo 'export PATH=/usr/local/cuda-13.1/bin:$PATH' >> ~/.bashrc
+echo 'export LD_LIBRARY_PATH=/usr/local/cuda-13.1/lib64:$LD_LIBRARY_PATH' >> ~/.bashrc
+source ~/.bashrc
+```
+Don't use too many cores or it'll start trying to compile with swap memory 
+```
+MAX_JOBS=8 VERBOSE=1 IS_WHEEL=1 python setup.py bdist_wheel
+```
+
+install via pip
+```
+python -m pip install dist/pytorch3d-0.7.9-cp310-cp310-linux_x86_64.whl
+```
