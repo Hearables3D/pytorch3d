@@ -10,7 +10,6 @@
 #define PULSAR_NATIVE_CUDA_COMMANDS_H_
 
 // Definitions for GPU commands.
-#include "../global.h"
 #include <cooperative_groups.h>
 #include <cub/cub.cuh>
 namespace cg = cooperative_groups;
