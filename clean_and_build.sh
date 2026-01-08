@@ -8,7 +8,7 @@ rm -rf pytorch3d.egg-info
 find . -type f -name "*.so" -delete
 find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
 
-export TORCH_CUDA_ARCH_LIST="12.0"
+# export TORCH_CUDA_ARCH_LIST="12.0"
 export FORCE_CUDA=1
 
 # Uninstall completely, including dependencies cache
