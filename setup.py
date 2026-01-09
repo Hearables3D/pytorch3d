@@ -171,6 +171,7 @@ setup(
             "tqdm>4.29.0",
             "matplotlib",
             "accelerate",
+            "pytest",
             "sqlalchemy>=2.0",
         ],
     },
